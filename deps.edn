@@ -1,0 +1,12 @@
+{:paths ["src"]
+ :deps  {}
+ :aliases
+ {:neil {:project {:name jlox/jlox}}
+  :nrepl {:extra-deps {nrepl/nrepl {:mvn/version "1.8.0"}
+                       cider/cider-nrepl {:mvn/version "0.65.1"}
+                       refactor-nrepl/refactor-nrepl {:mvn/version "3.16.0"}}
+          :main-opts ["-m" "nrepl.cmdline" "--interactive" "--color" "--middleware" "[cider.nrepl/cider-middleware,refactor-nrepl.middleware/wrap-refactor]"]}
+  :build {:deps {io.github.clojure/tools.build {:git/tag "v0.10.14"
+                                                :git/sha "1176afd"}
+                 slipset/deps-deploy {:mvn/version "0.2.5"}}
+          :ns-default build}}}
